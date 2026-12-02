@@ -1,0 +1,12 @@
+$out = "\\azapi01\Packages$\Migration\$env:COMPUTERNAME"; New-Item $out -ItemType Directory -Force | Out-Null
+# Installed software (machine + all user hives)
+$keys = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*','HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*','HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*'
+Get-ItemProperty $keys -EA SilentlyContinue | ? { $_.DisplayName -and -not $_.SystemComponent -and $_.DisplayName -notmatch 'Update for|Security Update|Hotfix|Redistributable|Runtime' } |
+  Select DisplayName, DisplayVersion, Publisher, InstallDate | Sort DisplayName -Unique | Export-Csv "$out\apps.csv" -NoTypeInformation
+# User data NOT protected by OneDrive (top-level folders + Downloads/PST)
+$od = (Get-ItemProperty 'HKCU:\Software\Microsoft\OneDrive\Accounts\Business1' -EA SilentlyContinue).UserFolder
+$cand = @(Get-ChildItem C:\ -Directory | ? Name -notmatch '^(Windows|Program Files|Program Files \(x86\)|ProgramData|Users|PerfLogs|Intel|AMD|Drivers|\$|Recovery|OneDriveTemp|Temp)')
+$cand += Get-Item "$env:USERPROFILE\Downloads","$env:USERPROFILE\Desktop","$env:USERPROFILE\Documents" -EA SilentlyContinue | ? { -not $od -or $_.FullName -notlike "$od*" }
+$cand | % { $s = (Get-ChildItem $_.FullName -Recurse -File -EA SilentlyContinue | Measure Length -Sum).Sum; [pscustomobject]@{ Folder=$_.FullName; SizeGB=[math]::Round($s/1GB,2) } } | ? SizeGB -gt 0 | Export-Csv "$out\data-folders.csv" -NoTypeInformation
+Get-ChildItem $env:USERPROFILE -Recurse -Include *.pst -EA SilentlyContinue | Select FullName, @{n='GB';e={[math]::Round($_.Length/1GB,2)}} | Export-Csv "$out\pst.csv" -NoTypeInformation
+"Saved to $out"; Import-Csv "$out\data-folders.csv" | ft -AutoSize
