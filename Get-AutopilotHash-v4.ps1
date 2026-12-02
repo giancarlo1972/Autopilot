@@ -241,6 +241,14 @@ $t = Get-TimeState
 Show-TimeState $t
 $timeOk = Test-TimeOk $t
 
+# Time zone is independent of clock accuracy - apply it whenever -FixTime/-Prep is used.
+if ($FixTime -and $TimeZone -and (Get-TimeZone).Id -ne $TimeZone) {
+    try { Set-TimeZone -Id $TimeZone -ErrorAction Stop; Say "Time zone set to $TimeZone (was not set)." Green }
+    catch { Say "Could not set time zone '$TimeZone': $($_.Exception.Message)" Red }
+} elseif ((Get-TimeZone).Id -ne $TimeZone) {
+    Say "Time zone is $((Get-TimeZone).Id), expected $TimeZone (run with -FixTime or -Prep to set it)." Yellow
+}
+
 if (-not $timeOk) {
     if (-not $t.Running) { Say "Windows Time service is not running - the clock is not being synced at all." Yellow }
     else                 { Say "Time is not synchronised to an external source, or the clock is off." Yellow }
