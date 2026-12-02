@@ -10,3 +10,33 @@ $cand += Get-Item "$env:USERPROFILE\Downloads","$env:USERPROFILE\Desktop","$env:
 $cand | % { $s = (Get-ChildItem $_.FullName -Recurse -File -EA SilentlyContinue | Measure Length -Sum).Sum; [pscustomobject]@{ Folder=$_.FullName; SizeGB=[math]::Round($s/1GB,2) } } | ? SizeGB -gt 0 | Export-Csv "$out\data-folders.csv" -NoTypeInformation
 Get-ChildItem $env:USERPROFILE -Recurse -Include *.pst -EA SilentlyContinue | Select FullName, @{n='GB';e={[math]::Round($_.Length/1GB,2)}} | Export-Csv "$out\pst.csv" -NoTypeInformation
 "Saved to $out"; Import-Csv "$out\data-folders.csv" | ft -AutoSize
+
+
+
+
+
+
+Last worked Version:
+
+
+$pc='NY18DTMJ0GLZGY'; sc.exe \\$pc config RemoteRegistry start= demand | Out-Null; sc.exe \\$pc start RemoteRegistry | Out-Null; Start-Sleep 3
+$rows = foreach ($path in 'SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall','SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall') {
+  $base=[Microsoft.Win32.RegistryKey]::OpenRemoteBaseKey('LocalMachine',$pc); $k=$base.OpenSubKey($path)
+  foreach ($s in $k.GetSubKeyNames()) { $sk=$k.OpenSubKey($s); $n=$sk.GetValue('DisplayName'); if ($n -and -not $sk.GetValue('SystemComponent') -and $n -notmatch 'Update for|Hotfix|Redistributable|Runtime') { [pscustomobject]@{DisplayName=$n; Version=$sk.GetValue('DisplayVersion'); Publisher=$sk.GetValue('Publisher')} } } }
+$rows | Sort DisplayName -Unique | Export-Csv "C:\Temp\$pc-apps.csv" -NoTypeInformation; $rows | Sort DisplayName -Unique | ft -AutoSize
+sc.exe \\$pc stop RemoteRegistry | Out-Null
+
+
+
+
+
+
+
+
+
+
+-
+Data folders
+
+
+
