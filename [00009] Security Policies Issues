@@ -1,12 +1,3 @@
-secedit /export /cfg C:\secpol.txt
-notepad C:\secpol.txt
-
-
-
-
-
-
-
 [Unicode]
 Unicode=yes
 [System Access]
@@ -38,8 +29,6 @@ AuditProcessTracking = 0
 AuditDSAccess = 0
 AuditAccountLogon = 0
 [Registry Values]
-MACHINE\Software\Microsoft\Windows NT\CurrentVersion\Setup\RecoveryConsole\SecurityLevel=4,0
-MACHINE\Software\Microsoft\Windows NT\CurrentVersion\Setup\RecoveryConsole\SetCommand=4,0
 MACHINE\Software\Microsoft\Windows NT\CurrentVersion\Winlogon\CachedLogonsCount=1,"10"
 MACHINE\Software\Microsoft\Windows NT\CurrentVersion\Winlogon\ForceUnlockLogon=4,0
 MACHINE\Software\Microsoft\Windows NT\CurrentVersion\Winlogon\PasswordExpiryWarning=4,5
@@ -83,15 +72,12 @@ MACHINE\System\CurrentControlSet\Control\Session Manager\Kernel\ObCaseInsensitiv
 MACHINE\System\CurrentControlSet\Control\Session Manager\Memory Management\ClearPageFileAtShutdown=4,0
 MACHINE\System\CurrentControlSet\Control\Session Manager\ProtectionMode=4,1
 MACHINE\System\CurrentControlSet\Control\Session Manager\SubSystems\optional=7,
-MACHINE\System\CurrentControlSet\Services\LanManServer\Parameters\AutoDisconnect=4,15
 MACHINE\System\CurrentControlSet\Services\LanManServer\Parameters\EnableForcedLogOff=4,1
 MACHINE\System\CurrentControlSet\Services\LanManServer\Parameters\EnableSecuritySignature=4,0
 MACHINE\System\CurrentControlSet\Services\LanManServer\Parameters\NullSessionPipes=7,
-MACHINE\System\CurrentControlSet\Services\LanManServer\Parameters\RequireSecuritySignature=4,0
 MACHINE\System\CurrentControlSet\Services\LanManServer\Parameters\RestrictNullSessAccess=4,1
 MACHINE\System\CurrentControlSet\Services\LanmanWorkstation\Parameters\EnablePlainTextPassword=4,0
 MACHINE\System\CurrentControlSet\Services\LanmanWorkstation\Parameters\EnableSecuritySignature=4,1
-MACHINE\System\CurrentControlSet\Services\LanmanWorkstation\Parameters\RequireSecuritySignature=4,0
 MACHINE\System\CurrentControlSet\Services\LDAP\LDAPClientConfidentiality=4,1
 MACHINE\System\CurrentControlSet\Services\LDAP\LDAPClientIntegrity=4,1
 MACHINE\System\CurrentControlSet\Services\Netlogon\Parameters\DisablePasswordChange=4,0
@@ -137,4 +123,3 @@ SeDelegateSessionUserImpersonatePrivilege = *S-1-5-32-544
 [Version]
 signature="$CHICAGO$"
 Revision=1
-
