@@ -1,0 +1,4 @@
+$old = Import-Csv "\\azapi01\Packages$\Migration\<OLDPCNAME>\apps.csv"
+$keys = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*','HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*'
+$new = (Get-ItemProperty $keys -EA SilentlyContinue).DisplayName
+$old | ? { $_.DisplayName -notin $new } | Select DisplayName, DisplayVersion, Publisher | ft -AutoSize
