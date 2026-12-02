@@ -1,0 +1,4 @@
+DeviceTvmSoftwareInventory
+| where DeviceName startswith "OLDPCNAME"
+| summarize Version = max(SoftwareVersion) by SoftwareVendor, SoftwareName
+| order by SoftwareVendor asc
